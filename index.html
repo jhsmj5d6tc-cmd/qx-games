@@ -1,319 +1,373 @@
 
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090812">
-<title>QX GAMES — QX ZERO: Portal Run</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080811">
+<title>QX ZERO — A World That Never Stops</title>
 <style>
-:root{--bg:#090812;--panel:#171429;--purple:#9b72ff;--cyan:#55e6df;--muted:#aaa5bd;--white:#f7f5ff}
+:root{--violet:#9b5cff;--cyan:#61e7ff;--panel:rgba(10,10,22,.78)}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 75% -10%,#38215d 0,transparent 42%),var(--bg);color:var(--white);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-header{border-bottom:1px solid #302744;background:#0b0915;padding:14px 5%}
-nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:950;letter-spacing:2px;font-size:22px}
-.logo span{color:var(--purple)}
-nav a{color:var(--muted);text-decoration:none;margin-left:18px}
-main{max-width:1100px;margin:auto;padding:26px 18px 70px}
-.hero{padding:38px 0 24px}
-.eyebrow{color:var(--cyan);font-size:12px;font-weight:850;letter-spacing:3px}
-h1{font-size:clamp(40px,7vw,68px);line-height:1.02;margin:10px 0}
-h1 span{color:var(--purple)}
-p{color:var(--muted)}
-.chips span{display:inline-block;border:1px solid #57447e;border-radius:30px;padding:6px 11px;margin:4px;color:#ddd1ff;font-size:12px}
-.panel{background:linear-gradient(145deg,#211a37,#141123);border:1px solid #403257;border-radius:22px;padding:18px;margin-top:18px}
-.gamehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.gamehead h2{margin:0}
-.stats{display:flex;gap:9px}
-.stat{background:#0d0b18;border:1px solid #352b4b;border-radius:12px;padding:7px 12px;font-size:13px}
-.stat b{color:var(--cyan)}
-canvas{display:block;width:100%;height:auto;aspect-ratio:900/360;background:#090817;border:1px solid #392b55;border-radius:16px;margin-top:14px;touch-action:manipulation}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
-button{border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(110deg,#7045c7,#9b72ff);color:white;font-weight:800;font-size:15px;cursor:pointer}
-button.secondary{background:#28213b;border:1px solid #51416e}
-button:active{transform:scale(.98)}
-.help{font-size:13px}
-.bot{display:flex;align-items:center;gap:12px;margin-top:15px;padding:12px;background:#100e1e;border-radius:14px}
-.boticon{font-size:30px}
-.bot strong{color:var(--cyan)}
-.section{margin-top:28px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.card{background:var(--panel);border:1px solid #302744;border-radius:16px;padding:16px}
-.card b{display:block;margin-bottom:5px}
-.card p{font-size:13px;margin:0}
-footer{text-align:center;color:var(--muted);border-top:1px solid #302744;padding:22px;font-size:12px}
-@media(max-width:600px){nav a{margin-left:8px;font-size:13px}.hero{padding-top:24px}.panel{padding:12px}.stat{padding:6px 9px}}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070711;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Arial}
+canvas{display:block;touch-action:none}
+#game{position:fixed;inset:0}
+#top{position:fixed;top:env(safe-area-inset-top,10px);left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.brand{font-weight:900;letter-spacing:2px;font-size:18px;text-shadow:0 0 18px #a45cff}
+.brand small{display:block;font-size:9px;letter-spacing:3px;color:#b9a5e8}
+.pill,.panel{background:var(--panel);border:1px solid #ffffff20;backdrop-filter:blur(12px);border-radius:14px;padding:9px 12px;font-size:11px}
+.pill{color:#c8b6ff}
+.panel{pointer-events:auto}
+.stats{display:flex;gap:6px}
+.stats .pill{min-width:70px;text-align:center}
+.stats b{display:block;color:white;font-size:13px}
+#mission{position:fixed;top:80px;right:12px;max-width:220px}
+#mission strong{color:var(--cyan);display:block;margin-bottom:4px}
+#controls{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:12px;right:12px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+.cluster{display:flex;gap:8px;align-items:end;pointer-events:auto}
+.btn{border:1px solid #b78cff66;background:linear-gradient(145deg,#24153fdd,#0d1022ee);color:#fff;border-radius:15px;min-width:58px;height:54px;padding:0 12px;font-weight:800;font-size:11px;box-shadow:0 5px 22px #0008;touch-action:none}
+.btn:active{background:#6535a8}
+.btn.main{border-color:#61e7ff99;color:#8befff}
+.btn.round{width:58px;min-width:58px;border-radius:50%;height:58px;font-size:18px}
+.hint{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);white-space:nowrap;background:#080811bb;border:1px solid #ffffff20;border-radius:30px;padding:8px 14px;font-size:10px;color:#ddd;pointer-events:none}
+#menu{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 35%,#261346dd,#05050cf5 70%);display:flex;align-items:center;justify-content:center;padding:24px;z-index:5}
+#menu .box{width:min(440px,100%);text-align:center;border:1px solid #a56aff55;background:#090916d9;border-radius:24px;padding:28px 20px;box-shadow:0 0 70px #7a39c455}
+#menu h1{font-size:clamp(34px,10vw,54px);margin:0;letter-spacing:4px}
+#menu h1 span{color:var(--violet)}
+#menu p{color:#c5bfd5;line-height:1.8;font-size:13px}
+#menu .btn{width:100%;height:52px;margin-top:12px;font-size:13px;border-radius:13px}
+#weather{position:fixed;top:80px;left:12px;display:flex;gap:5px;pointer-events:auto}
+#weather button{min-width:42px;height:34px;padding:0 8px;font-size:10px}
+#toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#080811dd;border:1px solid #61e7ff66;border-radius:14px;padding:12px 18px;display:none;font-size:12px;pointer-events:none}
+.smallnote{font-size:10px!important;color:#8e89a2!important}
 </style>
 </head>
 <body>
-<header>
-<nav>
-<div class="logo">QX<span>GAMES</span></div>
-<div><a href="#play">Play</a><a href="#world">Our world</a></div>
-</nav>
-</header>
-<main>
-<section class="hero">
-<div class="eyebrow">THE FIRST QX ORIGINAL</div>
-<h1>QX ZERO:<br><span>PORTAL RUN</span></h1>
-<p>Enter the neon dimension with QX ZERO and his robot companion, QX BOT. Jump through the portal, dodge the energy blocks and collect QX sparks.</p>
-<div class="chips">
-<span>Original QX game</span>
-<span>Mobile + desktop</span>
-<span>Free preview</span>
-</div>
-</section>
-
-<section id="play" class="panel">
-<div class="gamehead">
-<h2>⚡ Portal Run</h2>
+<div id="game"></div>
+<div id="top">
+<div class="brand">QX ZERO<small>A WORLD THAT NEVER STOPS</small></div>
 <div class="stats">
-<div class="stat">Score: <b id="score">0</b></div>
-<div class="stat">Best: <b id="best">0</b></div>
+<div class="pill">الوقت<b id="clock">18:30</b></div>
+<div class="pill">الحالة<b id="mode">استكشاف</b></div>
 </div>
 </div>
-<canvas id="game" width="900" height="360" aria-label="QX Zero Portal Run game"></canvas>
-<div class="actions">
-<button id="start">Start game</button>
-<button class="secondary" id="jump">Jump</button>
-<button class="secondary" id="reset">Reset</button>
+<div id="mission" class="panel"><strong>مهمتك الحالية</strong><span id="objective">استكشف شوارع المدينة واقترب من السيارة.</span></div>
+<div id="weather">
+<button class="btn" data-weather="clear">صحو</button>
+<button class="btn" data-weather="rain">مطر</button>
+<button class="btn" data-weather="fog">ضباب</button>
 </div>
-<p class="help">Desktop: press Space or ↑ to jump. Mobile: tap the game or Jump. Avoid purple blocks and collect cyan sparks.</p>
-<div class="bot">
-<div class="boticon">🤖</div>
-<div><strong>QX BOT:</strong> <span id="message">Ready, ZERO? Let's explore the portal!</span></div>
+<div class="hint" id="hint">اسحب الشاشة لتغيير اتجاه الكاميرا • تحرك بالأزرار</div>
+<div id="controls">
+<div class="cluster">
+<button class="btn round" id="left">◀</button>
+<button class="btn round" id="forward">▲</button>
+<button class="btn round" id="right">▶</button>
 </div>
-</section>
-
-<section id="world" class="section">
-<h2>Meet the QX universe</h2>
-<div class="cards">
-<article class="card">
-<b>🦸 QX ZERO</b>
-<p>The original hero of the QX universe. Curious, brave and always ready for a new challenge.</p>
-</article>
-<article class="card">
-<b>🤖 QX BOT</b>
-<p>ZERO's clever companion. It gives hints, tracks your score and helps you discover new worlds.</p>
-</article>
-<article class="card">
-<b>🌀 The Portal</b>
-<p>A gateway to future QX worlds, missions and original games.</p>
-</article>
+<div class="cluster">
+<button class="btn" id="interact">دخول / خروج</button>
+<button class="btn main" id="run">ركض</button>
 </div>
-</section>
-</main>
-<footer>© 2026 QX GAMES · Original game prototype · Play responsibly</footer>
+</div>
+<div id="toast"></div>
+<div id="menu">
+<div class="box">
+<div style="color:#b99aff;font-size:10px;letter-spacing:4px">QX GAMES PRESENTS</div>
+<h1>QX <span>ZERO</span></h1>
+<div style="color:#62e9ff;font-size:11px;letter-spacing:3px;margin-top:4px">THE OPEN WORLD</div>
+<p>مدينة أولية قابلة للاستكشاف. امشِ في الشوارع، جرّب قيادة السيارة، وبدّل الطقس والوقت. هذه نسخة تجريبية أولى نبني عليها العالم الحقيقي خطوة بخطوة.</p>
+<button class="btn main" id="start">ابدأ التجربة</button>
+<p class="smallnote">نسخة ويب تجريبية • تعمل على الهاتف • تحتاج اتصال إنترنت لتحميل محرك العرض ثلاثي الأبعاد</p>
+</div>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-<script>
-const c=document.getElementById('game');
-const ctx=c.getContext('2d');
-const scoreEl=document.getElementById('score');
-const bestEl=document.getElementById('best');
-const msg=document.getElementById('message');
+const mount=document.querySelector('#game');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x111326);
+scene.fog=new THREE.Fog(0x111326,35,145);
 
-let running=false,raf=0,score=0;
-let best=Number(localStorage.getItem('qxPortalBest')||0);
-let frame=0,speed=5,obstacles=[],sparks=[];
-let player={x:115,y:260,vy:0,ground:true};
-const floor=292;
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,400);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+mount.appendChild(renderer.domElement);
 
-function rounded(x,y,w,h,r,color){
-ctx.fillStyle=color;
-ctx.beginPath();
-ctx.roundRect(x,y,w,h,r);
-ctx.fill();
+scene.add(new THREE.HemisphereLight(0x9ebaff,0x21152b,1.35));
+const sun=new THREE.DirectionalLight(0xffd7ad,2.4);
+sun.position.set(-35,55,20);
+sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);
+scene.add(sun);
+
+const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(300,300),mat(0x242631));
+ground.rotation.x=-Math.PI/2;
+ground.receiveShadow=true;
+scene.add(ground);
+
+const roadMat=mat(0x171923);
+const sideMat=mat(0x55545e);
+const lineMat=mat(0xc4b6a0);
+
+function slab(w,h,d,x,y,z,material){
+const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+o.position.set(x,y,z);
+o.castShadow=true;
+o.receiveShadow=true;
+scene.add(o);
+return o;
 }
 
-function draw(){
-ctx.clearRect(0,0,900,360);
-let g=ctx.createLinearGradient(0,0,900,360);
-g.addColorStop(0,'#100d24');
-g.addColorStop(1,'#080b18');
-ctx.fillStyle=g;
-ctx.fillRect(0,0,900,360);
-
-for(let i=0;i<32;i++){
-let x=(i*83-frame*.25)%900;
-if(x<0)x+=900;
-ctx.fillStyle=i%3?'#574a85':'#55e6df';
-ctx.globalAlpha=.3;
-ctx.fillRect(x,35+(i*47)%190,2,2);
-}
-ctx.globalAlpha=1;
-
-ctx.strokeStyle='#633c9c';
-ctx.lineWidth=4;
-ctx.shadowBlur=20;
-ctx.shadowColor='#9b72ff';
-ctx.beginPath();
-ctx.ellipse(735,180,66,130,0,0,Math.PI*2);
-ctx.stroke();
-ctx.shadowBlur=0;
-
-ctx.fillStyle='#17132a';
-ctx.fillRect(0,floor,900,68);
-ctx.fillStyle='#5c3a92';
-ctx.fillRect(0,floor,900,4);
-
-for(let x=-(frame*speed%60);x<900;x+=60){
-ctx.fillStyle='#382b56';
-ctx.fillRect(x,floor+24,30,3);
+for(let i=-3;i<=3;i++){
+slab(13,.08,300,i*34,.045,0,roadMat);
+slab(300,.08,13,0,.046,i*34,roadMat);
+slab(1.3,.12,300,i*34+7.2,.08,0,sideMat);
+slab(300,.12,1.3,0,.08,i*34+7.2,sideMat);
 }
 
-// QX ZERO
-ctx.shadowBlur=18;
-ctx.shadowColor='#9b72ff';
-rounded(player.x,player.y,42,32,12,'#7e55d5');
-ctx.shadowBlur=0;
-rounded(player.x+7,player.y-13,28,19,9,'#e8e1ff');
-rounded(player.x+11,player.y-7,7,7,4,'#55e6df');
-rounded(player.x+25,player.y-7,7,7,4,'#55e6df');
-ctx.fillStyle='#171429';
-ctx.fillRect(player.x+6,player.y+27,10,8);
-ctx.fillRect(player.x+27,player.y+27,10,8);
-
-// QX BOT
-rounded(45,260,27,25,9,'#172e48');
-ctx.fillStyle='#55e6df';
-ctx.fillRect(51,268,5,5);
-ctx.fillRect(62,268,5,5);
-
-// Obstacles
-obstacles.forEach(o=>{
-ctx.shadowBlur=14;
-ctx.shadowColor='#b05cff';
-rounded(o.x,o.y,o.w,o.h,7,'#a34dff');
-ctx.shadowBlur=0;
-});
-
-// Energy sparks
-sparks.forEach(s=>{
-ctx.shadowBlur=18;
-ctx.shadowColor='#55e6df';
-ctx.fillStyle='#55e6df';
-ctx.beginPath();
-ctx.arc(s.x,s.y,8,0,Math.PI*2);
-ctx.fill();
-ctx.shadowBlur=0;
-});
-
-if(!running){
-ctx.fillStyle='#fff';
-ctx.textAlign='center';
-ctx.font='bold 26px system-ui';
-ctx.fillText('QX ZERO IS READY',450,95);
-ctx.font='16px system-ui';
-ctx.fillStyle='#bcb3d3';
-ctx.fillText('Press START to enter the portal',450,125);
+for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){
+let x=i*34,z=j*34;
+if(Math.abs(x)<15&&Math.abs(z)<15)continue;
+let w=10+Math.random()*10;
+let d=10+Math.random()*10;
+let h=9+Math.random()*28;
+let b=slab(w,h,d,x+(Math.random()-.5)*7,h/2,z+(Math.random()-.5)*7,mat([0x33384b,0x424052,0x343c4d,0x4b3e50][Math.floor(Math.random()*4)],.55,.25));
+for(let yy=3;yy<h-1;yy+=3.2){
+for(let xx=-w/2+1.4;xx<w/2-1;xx+=2.4){
+let win=slab(.9,1.15,.08,b.position.x+xx,yy,b.position.z+d/2+.05,mat(Math.random()>.22?0x8b83a7:0x202b3c,.25,.3));
+win.castShadow=false;
+}
 }
 }
 
-function jump(){
-if(!running){startGame();return}
-if(player.ground){
-player.vy=-14;
-player.ground=false;
+for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){
+if(Math.abs(i)<1&&Math.abs(j)<1)continue;
+let x=i*34+10,z=j*34+10;
+slab(.16,5,.16,x,2.5,z,mat(0x555867,.4,.7));
+slab(1.5,.12,.16,x+.65,5,z,mat(0x626577,.4,.6));
+let bulb=new THREE.PointLight(0xffc987,.7,12);
+bulb.position.set(x+.8,4.8,z);
+scene.add(bulb);
+}
+
+const player=new THREE.Group();
+const body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.85,5,9),mat(0x252c45));
+body.position.y=.95;
+body.castShadow=true;
+player.add(body);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.25,16,12),mat(0xd0a58b));
+head.position.y=1.72;
+player.add(head);
+player.position.set(-3,0,5);
+scene.add(player);
+
+const car=new THREE.Group();
+const shell=mat(0x087dce,.28,.72);
+const glass=mat(0x101a2b,.15,.65);
+const rubber=mat(0x090a0e,.95);
+const rim=mat(0x9ba4b8,.25,.85);
+
+const base=new THREE.Mesh(new THREE.BoxGeometry(2.25,.62,4.35),shell);
+base.position.y=.72;
+base.castShadow=true;
+car.add(base);
+
+const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.72,.72,2.05),glass);
+cabin.position.set(0,1.32,-.15);
+cabin.castShadow=true;
+car.add(cabin);
+
+const hood=new THREE.Mesh(new THREE.BoxGeometry(2.05,.18,1.2),shell);
+hood.position.set(0,1.02,1.35);
+car.add(hood);
+
+for(let x of [-1,1])for(let z of [-1.42,1.42]){
+let w=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.25,20),rubber);
+w.rotation.z=Math.PI/2;
+w.position.set(x*1.12,.48,z);
+car.add(w);
+let r=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.27,16),rim);
+r.rotation.z=Math.PI/2;
+r.position.copy(w.position);
+car.add(r);
+}
+
+for(let x of [-.7,.7]){
+let l=new THREE.Mesh(new THREE.BoxGeometry(.48,.15,.08),mat(0xc9f3ff,.2));
+l.position.set(x,.83,2.19);
+car.add(l);
+}
+car.position.set(3,0,0);
+car.rotation.y=Math.PI*.1;
+scene.add(car);
+
+for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){
+let x=i*34+12,z=j*34+12;
+if(Math.abs(x)<18&&Math.abs(z)<18)continue;
+slab(.35,2,.35,x,1,z,mat(0x493729));
+let crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.7,1),mat(0x24543f));
+crown.position.set(x,3,z);
+crown.castShadow=true;
+scene.add(crown);
+}
+
+let driving=false,weather='clear',clock=18.5,yaw=0,camPitch=.18,speed=0;
+const keys={};
+let held={};
+
+function toast(t){
+const e=document.querySelector('#toast');
+e.textContent=t;
+e.style.display='block';
+clearTimeout(toast.t);
+toast.t=setTimeout(()=>e.style.display='none',1700);
+}
+
+function setWeather(w){
+weather=w;
+if(w==='rain'){
+scene.fog=new THREE.Fog(0x303b4d,18,95);
+scene.background.set(0x303b4d);
+sun.intensity=1.1;
+toast('بدأ المطر — مؤثرات المطر قيد التطوير');
+}else if(w==='fog'){
+scene.fog=new THREE.Fog(0x9297a5,8,48);
+scene.background.set(0x9297a5);
+sun.intensity=.7;
+toast('ضباب كثيف يغطي المدينة');
+}else{
+scene.fog=new THREE.Fog(0x111326,35,145);
+scene.background.set(0x111326);
+sun.intensity=2.4;
+toast('الطقس صحو');
 }
 }
 
-function startGame(){
-if(running)return;
-running=true;
-score=0;
-frame=0;
-speed=5;
-obstacles=[];
-sparks=[];
-player.y=260;
-player.vy=0;
-player.ground=true;
-msg.textContent='Portal open! Collect sparks and keep moving!';
-tick();
+document.querySelectorAll('[data-weather]').forEach(b=>b.onclick=()=>setWeather(b.dataset.weather));
+
+function interact(){
+if(!driving&&player.position.distanceTo(car.position)<5){
+driving=true;
+player.visible=false;
+document.querySelector('#mode').textContent='قيادة';
+document.querySelector('#objective').textContent='قد السيارة في شوارع المدينة ثم اضغط دخول / خروج للترجل.';
+toast('ركبت السيارة — تحكم بالاتجاه والتسارع');
+}else if(driving){
+driving=false;
+player.visible=true;
+player.position.set(car.position.x+2,0,car.position.z);
+document.querySelector('#mode').textContent='استكشاف';
+document.querySelector('#objective').textContent='استكشف المدينة واقترب من السيارة مجدداً.';
+toast('ترجلت من السيارة');
+}else toast('اقترب أكثر من السيارة للدخول');
 }
 
-function endGame(){
-running=false;
-cancelAnimationFrame(raf);
-if(score>best){
-best=score;
-localStorage.setItem('qxPortalBest',best);
-bestEl.textContent=best;
-}
-msg.textContent='Nice run! Press Start game to try again.';
-draw();
-}
-
-function tick(){
-if(!running)return;
-frame++;
-score+=1;
-speed=5+Math.min(5,score/180);
-scoreEl.textContent=score;
-
-player.y+=player.vy;
-player.vy+=.7;
-if(player.y>=260){
-player.y=260;
-player.vy=0;
-player.ground=true;
-}
-
-if(frame%82===0){
-obstacles.push({x:920,y:floor-34,w:25+Math.random()*18,h:34});
-}
-if(frame%105===0){
-sparks.push({x:920,y:205-Math.random()*65});
-}
-
-obstacles.forEach(o=>o.x-=speed);
-sparks.forEach(s=>s.x-=speed);
-obstacles=obstacles.filter(o=>o.x+o.w>0);
-sparks=sparks.filter(s=>s.x>-20);
-
-for(const o of obstacles){
-if(player.x+36>o.x+3&&player.x+5<o.x+o.w-3&&player.y+30>o.y+3){
-endGame();
-return;
-}
-}
-
-sparks=sparks.filter(s=>{
-let hit=Math.abs((player.x+21)-s.x)<23&&Math.abs((player.y+12)-s.y)<28;
-if(hit){
-score+=50;
-msg.textContent='Spark collected! Great job, ZERO!';
-}
-return !hit;
-});
-
-draw();
-raf=requestAnimationFrame(tick);
-}
-
-document.getElementById('start').onclick=startGame;
-document.getElementById('jump').onclick=jump;
-document.getElementById('reset').onclick=()=>{
-running=false;
-cancelAnimationFrame(raf);
-score=0;
-scoreEl.textContent='0';
-obstacles=[];
-sparks=[];
-player.y=260;
-draw();
-msg.textContent='Ready, ZERO? Let’s explore the portal!';
+document.querySelector('#interact').onclick=interact;
+document.querySelector('#start').onclick=()=>{
+document.querySelector('#menu').style.display='none';
+toast('مرحباً بك في QX ZERO');
 };
-c.addEventListener('pointerdown',jump);
-window.addEventListener('keydown',e=>{
-if(e.code==='Space'||e.code==='ArrowUp'){
+
+function bindHold(id,k){
+const el=document.getElementById(id);
+el.addEventListener('pointerdown',e=>{
 e.preventDefault();
-jump();
-}
+held[k]=true;
+el.setPointerCapture(e.pointerId);
 });
-bestEl.textContent=best;
-draw();
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>held[k]=false));
+}
+bindHold('forward','forward');
+bindHold('left','left');
+bindHold('right','right');
+bindHold('run','run');
+
+addEventListener('keydown',e=>{
+keys[e.key.toLowerCase()]=true;
+if(e.key==='e'||e.key==='E')interact();
+});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+
+let dragging=false,lastX=0,lastY=0;
+renderer.domElement.addEventListener('pointerdown',e=>{
+dragging=true;
+lastX=e.clientX;
+lastY=e.clientY;
+});
+addEventListener('pointerup',()=>dragging=false);
+addEventListener('pointermove',e=>{
+if(!dragging)return;
+let dx=e.clientX-lastX,dy=e.clientY-lastY;
+lastX=e.clientX;
+lastY=e.clientY;
+yaw-=dx*.005;
+camPitch=Math.max(-.05,Math.min(.55,camPitch+dy*.002));
+});
+
+function moveFlag(k){
+return held[k]||keys[k]||keys[k==='forward'?'w':k==='left'?'a':k==='right'?'d':'shift'];
+}
+
+const clockEl=document.querySelector('#clock');
+let last=performance.now();
+
+function animate(now){
+requestAnimationFrame(animate);
+let dt=Math.min((now-last)/1000,.04);
+last=now;
+clock+=dt*.018;
+if(clock>=24)clock-=24;
+let hh=Math.floor(clock),mm=Math.floor((clock-hh)*60);
+clockEl.textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+
+let daylight=Math.max(.22,Math.sin((clock-6)/12*Math.PI));
+sun.intensity=(weather==='clear'?(.35+daylight*2.1):weather==='rain'?1:.65);
+sun.position.set(Math.cos(clock/24*Math.PI*2)*50,20+daylight*45,Math.sin(clock/24*Math.PI*2)*40);
+
+let forward=moveFlag('forward');
+let left=moveFlag('left');
+let right=moveFlag('right');
+let run=moveFlag('run');
+
+if(driving){
+let accel=forward?1:0;
+speed+=(accel*13-(forward?0:7)*Math.sign(speed))*dt;
+speed=Math.max(-5,Math.min(23,speed));
+if(left)car.rotation.y+=dt*1.45*(.35+Math.abs(speed)/15);
+if(right)car.rotation.y-=dt*1.45*(.35+Math.abs(speed)/15);
+car.position.x+=Math.sin(car.rotation.y)*speed*dt;
+car.position.z+=Math.cos(car.rotation.y)*speed*dt;
+}else{
+let v=run?8:4.5;
+let dir=new THREE.Vector3((right?1:0)-(left?1:0),0,(forward?1:0));
+if(dir.lengthSq()>0){
+dir.normalize().applyAxisAngle(new THREE.Vector3(0,1,0),yaw);
+player.position.addScaledVector(dir,v*dt);
+player.rotation.y=Math.atan2(dir.x,dir.z);
+}
+}
+
+let target=driving?car.position:player.position;
+let dist=driving?10:7;
+let desired=new THREE.Vector3(target.x-Math.sin(yaw)*dist,target.y+3.5+camPitch*5,target.z-Math.cos(yaw)*dist);
+camera.position.lerp(desired,.12);
+camera.lookAt(target.x,target.y+1.1,target.z);
+renderer.render(scene,camera);
+}
+
+requestAnimationFrame(animate);
+
+addEventListener('resize',()=>{
+camera.aspect=innerWidth/innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(innerWidth,innerHeight);
+});
 </script>
 </body>
 </html>
