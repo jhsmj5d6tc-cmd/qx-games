@@ -2,160 +2,318 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090812">
-<title>QX GAMES</title>
+<title>QX GAMES — QX ZERO: Portal Run</title>
 <style>
-:root{--bg:#090812;--panel:#171429;--purple:#986bff;--cyan:#55e6df;--muted:#aaa5bd;--white:#f7f5ff}
+:root{--bg:#090812;--panel:#171429;--purple:#9b72ff;--cyan:#55e6df;--muted:#aaa5bd;--white:#f7f5ff}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 80% 0%,#38215d,transparent 38%),var(--bg);color:var(--white);font:16px/1.5 system-ui,sans-serif}
-header{border-bottom:1px solid #302744;background:#0b0915;padding:16px 5%}
+body{margin:0;background:radial-gradient(ellipse at 75% -10%,#38215d 0,transparent 42%),var(--bg);color:var(--white);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{border-bottom:1px solid #302744;background:#0b0915;padding:14px 5%}
 nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:900;letter-spacing:2px}.logo span{color:var(--purple)}
+.logo{font-weight:950;letter-spacing:2px;font-size:22px}
+.logo span{color:var(--purple)}
 nav a{color:var(--muted);text-decoration:none;margin-left:18px}
-main{max-width:1100px;margin:auto;padding:30px 20px 70px}
-.hero{padding:45px 0 35px}
-.eyebrow{color:var(--cyan);letter-spacing:3px;font-size:12px;font-weight:bold}
-h1{font-size:clamp(42px,8vw,72px);line-height:1.05;margin:12px 0}
+main{max-width:1100px;margin:auto;padding:26px 18px 70px}
+.hero{padding:38px 0 24px}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:850;letter-spacing:3px}
+h1{font-size:clamp(40px,7vw,68px);line-height:1.02;margin:10px 0}
 h1 span{color:var(--purple)}
-.hero p,.muted{color:var(--muted)}
-.hero p{font-size:18px;max-width:600px}
-.pill{display:inline-block;padding:7px 13px;border:1px solid #57447e;border-radius:30px;margin:5px;color:#d8caff;font-size:12px}
-h2{margin-top:30px}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-input,select,button{font:inherit;border:1px solid #403653;background:var(--panel);color:white;border-radius:12px;padding:12px}
-input{flex:1;min-width:170px}
-button{background:linear-gradient(110deg,#7045c7,#986bff);border:0;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.card{background:linear-gradient(145deg,#211a37,#151326);border:1px solid #352b4b;border-radius:18px;padding:18px;min-height:175px;display:flex;flex-direction:column}
-.card h3{margin:8px 0 4px}.card p{font-size:14px;color:var(--muted)}
-.card button{margin-top:auto}
-.icon{font-size:32px}.tag{font-size:11px;color:var(--cyan);letter-spacing:1px;text-transform:uppercase}
-#gameArea{display:none;background:var(--panel);border:1px solid #49396b;border-radius:20px;padding:20px;margin-top:25px}
-.gamebox{min-height:150px;display:grid;place-items:center;text-align:center}
-.big{font-size:38px;font-weight:900}
-footer{text-align:center;border-top:1px solid #302744;padding:25px;color:var(--muted);font-size:13px}
-@media(max-width:600px){nav a{margin-left:8px;font-size:13px}main{padding-left:15px;padding-right:15px}}
+p{color:var(--muted)}
+.chips span{display:inline-block;border:1px solid #57447e;border-radius:30px;padding:6px 11px;margin:4px;color:#ddd1ff;font-size:12px}
+.panel{background:linear-gradient(145deg,#211a37,#141123);border:1px solid #403257;border-radius:22px;padding:18px;margin-top:18px}
+.gamehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.gamehead h2{margin:0}
+.stats{display:flex;gap:9px}
+.stat{background:#0d0b18;border:1px solid #352b4b;border-radius:12px;padding:7px 12px;font-size:13px}
+.stat b{color:var(--cyan)}
+canvas{display:block;width:100%;height:auto;aspect-ratio:900/360;background:#090817;border:1px solid #392b55;border-radius:16px;margin-top:14px;touch-action:manipulation}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
+button{border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(110deg,#7045c7,#9b72ff);color:white;font-weight:800;font-size:15px;cursor:pointer}
+button.secondary{background:#28213b;border:1px solid #51416e}
+button:active{transform:scale(.98)}
+.help{font-size:13px}
+.bot{display:flex;align-items:center;gap:12px;margin-top:15px;padding:12px;background:#100e1e;border-radius:14px}
+.boticon{font-size:30px}
+.bot strong{color:var(--cyan)}
+.section{margin-top:28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid #302744;border-radius:16px;padding:16px}
+.card b{display:block;margin-bottom:5px}
+.card p{font-size:13px;margin:0}
+footer{text-align:center;color:var(--muted);border-top:1px solid #302744;padding:22px;font-size:12px}
+@media(max-width:600px){nav a{margin-left:8px;font-size:13px}.hero{padding-top:24px}.panel{padding:12px}.stat{padding:6px 9px}}
 </style>
 </head>
 <body>
 <header>
 <nav>
 <div class="logo">QX<span>GAMES</span></div>
-<div><a href="#games">Games</a><a href="#about">About</a></div>
+<div><a href="#play">Play</a><a href="#world">Our world</a></div>
 </nav>
 </header>
 <main>
 <section class="hero">
-<div class="eyebrow">A WORLD OF PLAY</div>
-<h1>PLAY BEYOND<br><span>LIMITS.</span></h1>
-<p>Discover new challenges, sharpen your skills and enjoy games on mobile, tablet and desktop.</p>
-<span class="pill">Mobile Ready</span>
-<span class="pill">Instant Play</span>
-<span class="pill">No Download</span>
-</section>
-<section id="games">
-<h2>Explore Games</h2>
-<div class="controls">
-<input id="search" placeholder="Search games...">
-<select id="filter">
-<option value="all">All Games</option>
-<option value="brain">Brain</option>
-<option value="skill">Skill</option>
-<option value="words">Words</option>
-</select>
-</div>
-<div class="grid" id="gameGrid"></div>
-<div id="gameArea">
-<h2 id="gameTitle"></h2>
-<div class="gamebox" id="gameBox"></div>
-<button onclick="restartGame()">Restart</button>
-<button onclick="closeGame()">Close</button>
+<div class="eyebrow">THE FIRST QX ORIGINAL</div>
+<h1>QX ZERO:<br><span>PORTAL RUN</span></h1>
+<p>Enter the neon dimension with QX ZERO and his robot companion, QX BOT. Jump through the portal, dodge the energy blocks and collect QX sparks.</p>
+<div class="chips">
+<span>Original QX game</span>
+<span>Mobile + desktop</span>
+<span>Free preview</span>
 </div>
 </section>
-<section id="about">
-<h2>About QX GAMES</h2>
-<p class="muted">An independent gaming platform built for accessible entertainment. This is an early preview.</p>
+
+<section id="play" class="panel">
+<div class="gamehead">
+<h2>⚡ Portal Run</h2>
+<div class="stats">
+<div class="stat">Score: <b id="score">0</b></div>
+<div class="stat">Best: <b id="best">0</b></div>
+</div>
+</div>
+<canvas id="game" width="900" height="360" aria-label="QX Zero Portal Run game"></canvas>
+<div class="actions">
+<button id="start">Start game</button>
+<button class="secondary" id="jump">Jump</button>
+<button class="secondary" id="reset">Reset</button>
+</div>
+<p class="help">Desktop: press Space or ↑ to jump. Mobile: tap the game or Jump. Avoid purple blocks and collect cyan sparks.</p>
+<div class="bot">
+<div class="boticon">🤖</div>
+<div><strong>QX BOT:</strong> <span id="message">Ready, ZERO? Let's explore the portal!</span></div>
+</div>
+</section>
+
+<section id="world" class="section">
+<h2>Meet the QX universe</h2>
+<div class="cards">
+<article class="card">
+<b>🦸 QX ZERO</b>
+<p>The original hero of the QX universe. Curious, brave and always ready for a new challenge.</p>
+</article>
+<article class="card">
+<b>🤖 QX BOT</b>
+<p>ZERO's clever companion. It gives hints, tracks your score and helps you discover new worlds.</p>
+</article>
+<article class="card">
+<b>🌀 The Portal</b>
+<p>A gateway to future QX worlds, missions and original games.</p>
+</article>
+</div>
 </section>
 </main>
-<footer>© 2026 QX GAMES · Play Responsibly</footer>
+<footer>© 2026 QX GAMES · Original game prototype · Play responsibly</footer>
+
 <script>
-const games=[
-{id:'tap',name:'Tap Rush',desc:'Tap quickly for ten seconds.',cat:'skill',icon:'⚡'},
-{id:'memory',name:'Memory Match',desc:'Find all matching pairs.',cat:'brain',icon:'🧠'},
-{id:'math',name:'Quick Math',desc:'Solve sums against the clock.',cat:'brain',icon:'➗'},
-{id:'reaction',name:'Reaction Test',desc:'Test your reaction speed.',cat:'skill',icon:'🎯'},
-{id:'words',name:'Word Scramble',desc:'Unscramble the hidden word.',cat:'words',icon:'🔤'},
-{id:'color',name:'Color Sequence',desc:'Remember the color sequence.',cat:'brain',icon:'🎨'}
-];
-const grid=document.getElementById('gameGrid');
-let current='',timer=null,score=0;
-function render(){
-let q=document.getElementById('search').value.toLowerCase();
-let f=document.getElementById('filter').value;
-grid.innerHTML='';
-games.filter(g=>(g.name.toLowerCase().includes(q)||g.desc.toLowerCase().includes(q))&&(f==='all'||g.cat===f)).forEach(g=>{
-let d=document.createElement('article');d.className='card';
-d.innerHTML=`<div class="icon">${g.icon}</div><div class="tag">Playable now</div><h3>${g.name}</h3><p>${g.desc}</p><button>Play now</button>`;
-d.querySelector('button').onclick=()=>startGame(g.id);grid.append(d);
+const c=document.getElementById('game');
+const ctx=c.getContext('2d');
+const scoreEl=document.getElementById('score');
+const bestEl=document.getElementById('best');
+const msg=document.getElementById('message');
+
+let running=false,raf=0,score=0;
+let best=Number(localStorage.getItem('qxPortalBest')||0);
+let frame=0,speed=5,obstacles=[],sparks=[];
+let player={x:115,y:260,vy:0,ground:true};
+const floor=292;
+
+function rounded(x,y,w,h,r,color){
+ctx.fillStyle=color;
+ctx.beginPath();
+ctx.roundRect(x,y,w,h,r);
+ctx.fill();
+}
+
+function draw(){
+ctx.clearRect(0,0,900,360);
+let g=ctx.createLinearGradient(0,0,900,360);
+g.addColorStop(0,'#100d24');
+g.addColorStop(1,'#080b18');
+ctx.fillStyle=g;
+ctx.fillRect(0,0,900,360);
+
+for(let i=0;i<32;i++){
+let x=(i*83-frame*.25)%900;
+if(x<0)x+=900;
+ctx.fillStyle=i%3?'#574a85':'#55e6df';
+ctx.globalAlpha=.3;
+ctx.fillRect(x,35+(i*47)%190,2,2);
+}
+ctx.globalAlpha=1;
+
+ctx.strokeStyle='#633c9c';
+ctx.lineWidth=4;
+ctx.shadowBlur=20;
+ctx.shadowColor='#9b72ff';
+ctx.beginPath();
+ctx.ellipse(735,180,66,130,0,0,Math.PI*2);
+ctx.stroke();
+ctx.shadowBlur=0;
+
+ctx.fillStyle='#17132a';
+ctx.fillRect(0,floor,900,68);
+ctx.fillStyle='#5c3a92';
+ctx.fillRect(0,floor,900,4);
+
+for(let x=-(frame*speed%60);x<900;x+=60){
+ctx.fillStyle='#382b56';
+ctx.fillRect(x,floor+24,30,3);
+}
+
+// QX ZERO
+ctx.shadowBlur=18;
+ctx.shadowColor='#9b72ff';
+rounded(player.x,player.y,42,32,12,'#7e55d5');
+ctx.shadowBlur=0;
+rounded(player.x+7,player.y-13,28,19,9,'#e8e1ff');
+rounded(player.x+11,player.y-7,7,7,4,'#55e6df');
+rounded(player.x+25,player.y-7,7,7,4,'#55e6df');
+ctx.fillStyle='#171429';
+ctx.fillRect(player.x+6,player.y+27,10,8);
+ctx.fillRect(player.x+27,player.y+27,10,8);
+
+// QX BOT
+rounded(45,260,27,25,9,'#172e48');
+ctx.fillStyle='#55e6df';
+ctx.fillRect(51,268,5,5);
+ctx.fillRect(62,268,5,5);
+
+// Obstacles
+obstacles.forEach(o=>{
+ctx.shadowBlur=14;
+ctx.shadowColor='#b05cff';
+rounded(o.x,o.y,o.w,o.h,7,'#a34dff');
+ctx.shadowBlur=0;
 });
+
+// Energy sparks
+sparks.forEach(s=>{
+ctx.shadowBlur=18;
+ctx.shadowColor='#55e6df';
+ctx.fillStyle='#55e6df';
+ctx.beginPath();
+ctx.arc(s.x,s.y,8,0,Math.PI*2);
+ctx.fill();
+ctx.shadowBlur=0;
+});
+
+if(!running){
+ctx.fillStyle='#fff';
+ctx.textAlign='center';
+ctx.font='bold 26px system-ui';
+ctx.fillText('QX ZERO IS READY',450,95);
+ctx.font='16px system-ui';
+ctx.fillStyle='#bcb3d3';
+ctx.fillText('Press START to enter the portal',450,125);
 }
-document.getElementById('search').addEventListener('input',render);
-document.getElementById('filter').addEventListener('change',render);
-function stop(){if(timer){clearInterval(timer);clearTimeout(timer);timer=null}}
-function show(id,title,html){
-current=id;document.getElementById('gameArea').style.display='block';
-document.getElementById('gameTitle').textContent=title;
-document.getElementById('gameBox').innerHTML=html;
-document.getElementById('gameArea').scrollIntoView({behavior:'smooth'});
 }
-function closeGame(){stop();document.getElementById('gameArea').style.display='none';current=''}
-function restartGame(){if(current)startGame(current)}
-function startGame(id){
-stop();score=0;
-if(id==='tap'){
-let left=10;
-show(id,'Tap Rush',`<div><div class="big" id="score">0</div><p id="clock">10 seconds</p><button id="tapBtn">TAP!</button></div>`);
-document.getElementById('tapBtn').onclick=()=>{if(left>0)document.getElementById('score').textContent=++score};
-timer=setInterval(()=>{left--;document.getElementById('clock').textContent=left+' seconds';if(left<=0){stop();document.getElementById('tapBtn').disabled=true;document.getElementById('clock').textContent='Finished! Score: '+score}},1000);
+
+function jump(){
+if(!running){startGame();return}
+if(player.ground){
+player.vy=-14;
+player.ground=false;
 }
-if(id==='math'){
-let left=30;
-function question(){let a=1+Math.floor(Math.random()*20),b=1+Math.floor(Math.random()*20);document.getElementById('mathQ').dataset.ans=a+b;document.getElementById('mathQ').textContent=a+' + '+b+' = ?';document.getElementById('answer').value=''}
-show(id,'Quick Math',`<div><p class="big" id="mathQ"></p><input id="answer" type="number" placeholder="Answer"><button id="check">Submit</button><p id="mathScore">Score: 0</p></div>`);
-question();
-document.getElementById('check').onclick=()=>{if(+document.getElementById('answer').value===+document.getElementById('mathQ').dataset.ans)score++;document.getElementById('mathScore').textContent='Score: '+score+' · '+left+' seconds';question()};
-timer=setInterval(()=>{left--;if(left<=0){stop();document.getElementById('mathQ').textContent='Time is up!';document.getElementById('check').disabled=true}},1000);
 }
-if(id==='reaction'){
-show(id,'Reaction Test',`<div><p id="reactionText">Press start and wait for the signal.</p><button id="reactBtn">Start</button></div>`);
-let ready=false,at=0;
-document.getElementById('reactBtn').onclick=()=>{
-if(!ready){document.getElementById('reactionText').textContent='Wait...';document.getElementById('reactBtn').disabled=true;timer=setTimeout(()=>{ready=true;at=Date.now();document.getElementById('reactionText').textContent='NOW!';document.getElementById('reactBtn').disabled=false;document.getElementById('reactBtn').textContent='TAP!'},1500+Math.random()*2500)}
-else{document.getElementById('reactionText').textContent='Reaction: '+(Date.now()-at)+' ms';ready=false;document.getElementById('reactBtn').textContent='Try again'}
+
+function startGame(){
+if(running)return;
+running=true;
+score=0;
+frame=0;
+speed=5;
+obstacles=[];
+sparks=[];
+player.y=260;
+player.vy=0;
+player.ground=true;
+msg.textContent='Portal open! Collect sparks and keep moving!';
+tick();
+}
+
+function endGame(){
+running=false;
+cancelAnimationFrame(raf);
+if(score>best){
+best=score;
+localStorage.setItem('qxPortalBest',best);
+bestEl.textContent=best;
+}
+msg.textContent='Nice run! Press Start game to try again.';
+draw();
+}
+
+function tick(){
+if(!running)return;
+frame++;
+score+=1;
+speed=5+Math.min(5,score/180);
+scoreEl.textContent=score;
+
+player.y+=player.vy;
+player.vy+=.7;
+if(player.y>=260){
+player.y=260;
+player.vy=0;
+player.ground=true;
+}
+
+if(frame%82===0){
+obstacles.push({x:920,y:floor-34,w:25+Math.random()*18,h:34});
+}
+if(frame%105===0){
+sparks.push({x:920,y:205-Math.random()*65});
+}
+
+obstacles.forEach(o=>o.x-=speed);
+sparks.forEach(s=>s.x-=speed);
+obstacles=obstacles.filter(o=>o.x+o.w>0);
+sparks=sparks.filter(s=>s.x>-20);
+
+for(const o of obstacles){
+if(player.x+36>o.x+3&&player.x+5<o.x+o.w-3&&player.y+30>o.y+3){
+endGame();
+return;
+}
+}
+
+sparks=sparks.filter(s=>{
+let hit=Math.abs((player.x+21)-s.x)<23&&Math.abs((player.y+12)-s.y)<28;
+if(hit){
+score+=50;
+msg.textContent='Spark collected! Great job, ZERO!';
+}
+return !hit;
+});
+
+draw();
+raf=requestAnimationFrame(tick);
+}
+
+document.getElementById('start').onclick=startGame;
+document.getElementById('jump').onclick=jump;
+document.getElementById('reset').onclick=()=>{
+running=false;
+cancelAnimationFrame(raf);
+score=0;
+scoreEl.textContent='0';
+obstacles=[];
+sparks=[];
+player.y=260;
+draw();
+msg.textContent='Ready, ZERO? Let’s explore the portal!';
 };
+c.addEventListener('pointerdown',jump);
+window.addEventListener('keydown',e=>{
+if(e.code==='Space'||e.code==='ArrowUp'){
+e.preventDefault();
+jump();
 }
-if(id==='memory'){
-let deck=['🍋','🍋','🚀','🚀','🌙','🌙','⭐','⭐'].sort(()=>Math.random()-.5),opened=[],matched=[];
-show(id,'Memory Match',`<div class="grid" id="memoryGrid"></div><p id="memoryStatus">Find the pairs.</p>`);
-let box=document.getElementById('memoryGrid');
-deck.forEach((v,i)=>{let b=document.createElement('button');b.textContent='?';b.onclick=()=>{if(opened.length===2||matched.includes(i)||opened.includes(i))return;b.textContent=v;opened.push(i);if(opened.length===2){if(deck[opened[0]]===deck[opened[1]]){matched.push(...opened);opened=[];document.getElementById('memoryStatus').textContent='Pairs found: '+matched.length/2}else setTimeout(()=>{opened.forEach(n=>box.children[n].textContent='?');opened=[]},650)}};box.append(b)});
-}
-if(id==='words'){
-let words=['PLANET','GARDEN','ORANGE','PUZZLE','BRIGHT'],word=words[Math.floor(Math.random()*words.length)],scrambled=word.split('').sort(()=>Math.random()-.5).join('');
-show(id,'Word Scramble',`<div><div class="big">${scrambled}</div><input id="wordAnswer" placeholder="Type the word"><button id="wordCheck">Check</button><p id="wordMsg"></p></div>`);
-document.getElementById('wordCheck').onclick=()=>document.getElementById('wordMsg').textContent=document.getElementById('wordAnswer').value.toUpperCase()===word?'Correct!':'Try again!';
-}
-if(id==='color'){
-let seq=[],step=0,colors=['🟣','🔵','🟢','🟠'];
-show(id,'Color Sequence',`<div><p id="seqStatus">Press next round to begin.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${colors.map((c,i)=>`<button data-c="${i}">${c}</button>`).join('')}</div><button id="nextRound">Next round</button></div>`);
-document.getElementById('nextRound').onclick=()=>{seq.push(Math.floor(Math.random()*4));step=0;document.getElementById('seqStatus').textContent='Remember: '+seq.map(n=>colors[n]).join(' ')};
-document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(!seq.length)return;if(+b.dataset.c!==seq[step]){seq=[];document.getElementById('seqStatus').textContent='Wrong sequence. Start a new round.';return}step++;if(step===seq.length)document.getElementById('seqStatus').textContent='Correct! Add another round.'});
-}
-}
-render();
+});
+bestEl.textContent=best;
+draw();
 </script>
 </body>
 </html>
