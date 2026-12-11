@@ -1,372 +1,495 @@
 
-<!doctype html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#080811">
-<title>QX ZERO — A World That Never Stops</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#080810">
+<title>QX GAMES | Play Beyond Limits</title>
 <style>
-:root{--violet:#9b5cff;--cyan:#61e7ff;--panel:rgba(10,10,22,.78)}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070711;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Arial}
-canvas{display:block;touch-action:none}
-#game{position:fixed;inset:0}
-#top{position:fixed;top:env(safe-area-inset-top,10px);left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
-.brand{font-weight:900;letter-spacing:2px;font-size:18px;text-shadow:0 0 18px #a45cff}
-.brand small{display:block;font-size:9px;letter-spacing:3px;color:#b9a5e8}
-.pill,.panel{background:var(--panel);border:1px solid #ffffff20;backdrop-filter:blur(12px);border-radius:14px;padding:9px 12px;font-size:11px}
-.pill{color:#c8b6ff}
-.panel{pointer-events:auto}
-.stats{display:flex;gap:6px}
-.stats .pill{min-width:70px;text-align:center}
-.stats b{display:block;color:white;font-size:13px}
-#mission{position:fixed;top:80px;right:12px;max-width:220px}
-#mission strong{color:var(--cyan);display:block;margin-bottom:4px}
-#controls{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:12px;right:12px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
-.cluster{display:flex;gap:8px;align-items:end;pointer-events:auto}
-.btn{border:1px solid #b78cff66;background:linear-gradient(145deg,#24153fdd,#0d1022ee);color:#fff;border-radius:15px;min-width:58px;height:54px;padding:0 12px;font-weight:800;font-size:11px;box-shadow:0 5px 22px #0008;touch-action:none}
-.btn:active{background:#6535a8}
-.btn.main{border-color:#61e7ff99;color:#8befff}
-.btn.round{width:58px;min-width:58px;border-radius:50%;height:58px;font-size:18px}
-.hint{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);white-space:nowrap;background:#080811bb;border:1px solid #ffffff20;border-radius:30px;padding:8px 14px;font-size:10px;color:#ddd;pointer-events:none}
-#menu{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 35%,#261346dd,#05050cf5 70%);display:flex;align-items:center;justify-content:center;padding:24px;z-index:5}
-#menu .box{width:min(440px,100%);text-align:center;border:1px solid #a56aff55;background:#090916d9;border-radius:24px;padding:28px 20px;box-shadow:0 0 70px #7a39c455}
-#menu h1{font-size:clamp(34px,10vw,54px);margin:0;letter-spacing:4px}
-#menu h1 span{color:var(--violet)}
-#menu p{color:#c5bfd5;line-height:1.8;font-size:13px}
-#menu .btn{width:100%;height:52px;margin-top:12px;font-size:13px;border-radius:13px}
-#weather{position:fixed;top:80px;left:12px;display:flex;gap:5px;pointer-events:auto}
-#weather button{min-width:42px;height:34px;padding:0 8px;font-size:10px}
-#toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#080811dd;border:1px solid #61e7ff66;border-radius:14px;padding:12px 18px;display:none;font-size:12px;pointer-events:none}
-.smallnote{font-size:10px!important;color:#8e89a2!important}
+body{margin:0;background:#080810;color:white;font-family:Arial,sans-serif;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}
+header{height:72px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #242334;background:#090912}
+.logo{font-size:25px;font-weight:1000;letter-spacing:2px}
+.logo span{color:#a855f7}
+nav{display:flex;gap:25px}
+nav a{color:#aaa;text-decoration:none;font-size:13px}
+nav a:hover{color:#c084fc}
+.hero{padding:55px 6% 35px;background:radial-gradient(ellipse at 80% 20%,#42206c55,transparent 55%)}
+.tag{color:#b77aff;font-size:11px;letter-spacing:4px;font-weight:bold}
+.hero h1{font-size:clamp(38px,7vw,76px);margin:15px 0 10px;font-weight:1000;letter-spacing:-3px}
+.hero h1 span{color:#ad62ff}
+.hero p{color:#aaa;max-width:500px;line-height:1.7}
+.section{padding:20px 6% 45px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.section-title h2{font-size:22px}
+.section-title small{color:#999}
+.featured{position:relative;overflow:hidden;border:1px solid #483066;border-radius:18px;background:linear-gradient(110deg,#21122f,#10101b 65%);padding:30px;min-height:230px;display:flex;align-items:center;justify-content:space-between}
+.featured h2{font-size:42px;margin:8px 0}
+.featured p{color:#bbb;max-width:420px;line-height:1.6}
+.feature-art{font-size:95px;filter:drop-shadow(0 0 25px #963dff)}
+.primary{background:linear-gradient(100deg,#8b35ec,#5420a7);color:white;border:0;border-radius:8px;padding:14px 25px;font-weight:bold}
+.primary:hover{filter:brightness(1.2)}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.game-card{border:1px solid #292738;background:#11111c;border-radius:13px;overflow:hidden}
+.game-art{height:145px;display:grid;place-items:center;font-size:65px;background:radial-gradient(circle at 50% 80%,#58327b,#171323 75%)}
+.game-info{padding:17px}
+.game-info h3{margin:0 0 8px}
+.game-info p{color:#999;font-size:12px;line-height:1.5;min-height:35px}
+.game-info button{width:100%;padding:11px;border:1px solid #7139a7;border-radius:7px;background:#21132f;color:#d8b5ff}
+.soon{font-size:10px;color:#b77aff;letter-spacing:2px}
+#gameScreen{display:none;position:fixed;inset:0;background:#05050a;z-index:20}
+#gameScreen.active{display:block}
+#gameCanvas{width:100%;height:100%;display:block}
+.game-top{position:absolute;top:0;left:0;right:0;padding:16px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#05050acc,transparent);pointer-events:none}
+.game-top button{pointer-events:auto}
+.hud{position:absolute;top:75px;left:18px;background:#090910bb;padding:13px 18px;border:1px solid #ffffff22;border-radius:9px}
+.hud small{color:#aaa;font-size:10px;letter-spacing:2px}
+#speed{font-size:29px;font-weight:900}
+.hud-right{position:absolute;top:75px;right:18px;color:#ddd;font-size:11px;background:#090910bb;padding:12px;border-radius:8px}
+.controls{position:absolute;bottom:25px;left:0;right:0;display:flex;justify-content:space-between;padding:0 22px;pointer-events:none}
+.control-group{display:flex;gap:10px;align-items:end;pointer-events:auto}
+.ctrl{width:65px;height:65px;border-radius:15px;border:1px solid #ffffff55;background:#171426cc;color:white;font-size:25px;touch-action:none;user-select:none}
+.ctrl:active{background:#7433b5}
+#startOverlay{position:absolute;inset:0;background:#080810dd;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+#startOverlay h2{font-size:48px;margin:8px}
+#startOverlay p{color:#aaa;max-width:400px;line-height:1.6}
+#loading{color:#b77aff;font-size:12px;margin:15px}
+footer{text-align:center;padding:30px;color:#666;border-top:1px solid #222;font-size:12px}
+@media(max-width:700px){
+ nav{gap:12px}nav a{font-size:10px}
+ .hero{padding-top:35px}
+ .featured{min-height:200px;padding:20px}
+ .featured h2{font-size:30px}
+ .feature-art{font-size:65px}
+ .games{grid-template-columns:repeat(2,1fr);gap:10px}
+ .game-art{height:110px;font-size:50px}
+ .game-info{padding:12px}
+ .game-info p{font-size:11px}
+ .ctrl{width:58px;height:58px}
+}
 </style>
 </head>
 <body>
-<div id="game"></div>
-<div id="top">
-<div class="brand">QX ZERO<small>A WORLD THAT NEVER STOPS</small></div>
-<div class="stats">
-<div class="pill">الوقت<b id="clock">18:30</b></div>
-<div class="pill">الحالة<b id="mode">استكشاف</b></div>
+
+<header>
+ <div class="logo">QX<span>GAMES</span></div>
+ <nav>
+  <a href="#home">HOME</a>
+  <a href="#games">GAMES</a>
+  <a href="#featured">FEATURED</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <div class="tag">THE NEXT GENERATION GAMING PLATFORM</div>
+ <h1>PLAY BEYOND<br><span>LIMITS.</span></h1>
+ <p>Discover new worlds. Experience new adventures. Welcome to QX GAMES.</p>
+</section>
+
+<section class="section" id="featured">
+ <div class="section-title">
+  <h2>FEATURED GAME</h2>
+  <small>QX ORIGINALS</small>
+ </div>
+ <div class="featured">
+  <div>
+   <div class="tag">QX ORIGINAL • OPEN WORLD</div>
+   <h2>QX ZERO</h2>
+   <p>Explore a 3D city, drive your own car and discover an expanding world.</p>
+   <button class="primary" onclick="openGame()">PLAY NOW →</button>
+  </div>
+  <div class="feature-art">🏎️</div>
+ </div>
+</section>
+
+<section class="section" id="games">
+ <div class="section-title">
+  <h2>EXPLORE GAMES</h2>
+  <small>THE QX UNIVERSE</small>
+ </div>
+ <div class="games">
+  <div class="game-card">
+   <div class="game-art">🏎️</div>
+   <div class="game-info">
+    <h3>QX ZERO</h3>
+    <p>Open world driving experience.</p>
+    <button onclick="openGame()">PLAY NOW</button>
+   </div>
+  </div>
+  <div class="game-card">
+   <div class="game-art">🏁</div>
+   <div class="game-info">
+    <h3>QX STREET</h3>
+    <p>Street racing and competition.</p>
+    <div class="soon">IN DEVELOPMENT</div>
+   </div>
+  </div>
+  <div class="game-card">
+   <div class="game-art">⚔️</div>
+   <div class="game-info">
+    <h3>QX ACTION</h3>
+    <p>Action and adventure missions.</p>
+    <div class="soon">IN DEVELOPMENT</div>
+   </div>
+  </div>
+  <div class="game-card">
+   <div class="game-art">⚽</div>
+   <div class="game-info">
+    <h3>QX FOOTBALL</h3>
+    <p>Football matches and tournaments.</p>
+    <div class="soon">IN DEVELOPMENT</div>
+   </div>
+  </div>
+  <div class="game-card">
+   <div class="game-art">🌲</div>
+   <div class="game-info">
+    <h3>QX SURVIVAL</h3>
+    <p>Survive, explore and build.</p>
+    <div class="soon">IN DEVELOPMENT</div>
+   </div>
+  </div>
+  <div class="game-card">
+   <div class="game-art">🏆</div>
+   <div class="game-info">
+    <h3>QX ARENA</h3>
+    <p>Challenges and competitions.</p>
+    <div class="soon">IN DEVELOPMENT</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>© 2026 QX GAMES • PLAY BEYOND LIMITS</footer>
+
+<div id="gameScreen">
+ <canvas id="gameCanvas"></canvas>
+ <div class="game-top">
+  <div class="logo">QX<span> ZERO</span></div>
+  <button class="primary" onclick="closeGame()">EXIT ✕</button>
+ </div>
+ <div class="hud">
+  <small>VEHICLE SPEED</small>
+  <div><span id="speed">0</span> <small>KM/H</small></div>
+ </div>
+ <div class="hud-right">OPEN WORLD<br>FREE DRIVE</div>
+ <div class="controls">
+  <div class="control-group">
+   <button class="ctrl" data-key="ArrowLeft">←</button>
+   <button class="ctrl" data-key="ArrowRight">→</button>
+  </div>
+  <div class="control-group">
+   <button class="ctrl" data-key="ArrowDown">▼</button>
+   <button class="ctrl" data-key="ArrowUp">▲</button>
+  </div>
+ </div>
+ <div id="startOverlay">
+  <div class="tag">QX ORIGINAL GAME</div>
+  <h2>QX ZERO</h2>
+  <p>Welcome to your world. Start your engine and explore the city.</p>
+  <div id="loading">PREPARING 3D WORLD...</div>
+  <button class="primary" id="startButton" disabled onclick="startDriving()">ENTER WORLD</button>
+ </div>
 </div>
-</div>
-<div id="mission" class="panel"><strong>مهمتك الحالية</strong><span id="objective">استكشف شوارع المدينة واقترب من السيارة.</span></div>
-<div id="weather">
-<button class="btn" data-weather="clear">صحو</button>
-<button class="btn" data-weather="rain">مطر</button>
-<button class="btn" data-weather="fog">ضباب</button>
-</div>
-<div class="hint" id="hint">اسحب الشاشة لتغيير اتجاه الكاميرا • تحرك بالأزرار</div>
-<div id="controls">
-<div class="cluster">
-<button class="btn round" id="left">◀</button>
-<button class="btn round" id="forward">▲</button>
-<button class="btn round" id="right">▶</button>
-</div>
-<div class="cluster">
-<button class="btn" id="interact">دخول / خروج</button>
-<button class="btn main" id="run">ركض</button>
-</div>
-</div>
-<div id="toast"></div>
-<div id="menu">
-<div class="box">
-<div style="color:#b99aff;font-size:10px;letter-spacing:4px">QX GAMES PRESENTS</div>
-<h1>QX <span>ZERO</span></h1>
-<div style="color:#62e9ff;font-size:11px;letter-spacing:3px;margin-top:4px">THE OPEN WORLD</div>
-<p>مدينة أولية قابلة للاستكشاف. امشِ في الشوارع، جرّب قيادة السيارة، وبدّل الطقس والوقت. هذه نسخة تجريبية أولى نبني عليها العالم الحقيقي خطوة بخطوة.</p>
-<button class="btn main" id="start">ابدأ التجربة</button>
-<p class="smallnote">نسخة ويب تجريبية • تعمل على الهاتف • تحتاج اتصال إنترنت لتحميل محرك العرض ثلاثي الأبعاد</p>
-</div>
-</div>
+
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+ }
+}
+</script>
+
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from "three";
 
-const mount=document.querySelector('#game');
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x111326);
-scene.fog=new THREE.Fog(0x111326,35,145);
-
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,400);
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
-renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.15;
-mount.appendChild(renderer.domElement);
-
-scene.add(new THREE.HemisphereLight(0x9ebaff,0x21152b,1.35));
-const sun=new THREE.DirectionalLight(0xffd7ad,2.4);
-sun.position.set(-35,55,20);
-sun.castShadow=true;
-sun.shadow.mapSize.set(1024,1024);
-scene.add(sun);
-
-const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(300,300),mat(0x242631));
-ground.rotation.x=-Math.PI/2;
-ground.receiveShadow=true;
-scene.add(ground);
-
-const roadMat=mat(0x171923);
-const sideMat=mat(0x55545e);
-const lineMat=mat(0xc4b6a0);
-
-function slab(w,h,d,x,y,z,material){
-const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
-o.position.set(x,y,z);
-o.castShadow=true;
-o.receiveShadow=true;
-scene.add(o);
-return o;
-}
-
-for(let i=-3;i<=3;i++){
-slab(13,.08,300,i*34,.045,0,roadMat);
-slab(300,.08,13,0,.046,i*34,roadMat);
-slab(1.3,.12,300,i*34+7.2,.08,0,sideMat);
-slab(300,.12,1.3,0,.08,i*34+7.2,sideMat);
-}
-
-for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){
-let x=i*34,z=j*34;
-if(Math.abs(x)<15&&Math.abs(z)<15)continue;
-let w=10+Math.random()*10;
-let d=10+Math.random()*10;
-let h=9+Math.random()*28;
-let b=slab(w,h,d,x+(Math.random()-.5)*7,h/2,z+(Math.random()-.5)*7,mat([0x33384b,0x424052,0x343c4d,0x4b3e50][Math.floor(Math.random()*4)],.55,.25));
-for(let yy=3;yy<h-1;yy+=3.2){
-for(let xx=-w/2+1.4;xx<w/2-1;xx+=2.4){
-let win=slab(.9,1.15,.08,b.position.x+xx,yy,b.position.z+d/2+.05,mat(Math.random()>.22?0x8b83a7:0x202b3c,.25,.3));
-win.castShadow=false;
-}
-}
-}
-
-for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){
-if(Math.abs(i)<1&&Math.abs(j)<1)continue;
-let x=i*34+10,z=j*34+10;
-slab(.16,5,.16,x,2.5,z,mat(0x555867,.4,.7));
-slab(1.5,.12,.16,x+.65,5,z,mat(0x626577,.4,.6));
-let bulb=new THREE.PointLight(0xffc987,.7,12);
-bulb.position.set(x+.8,4.8,z);
-scene.add(bulb);
-}
-
-const player=new THREE.Group();
-const body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.85,5,9),mat(0x252c45));
-body.position.y=.95;
-body.castShadow=true;
-player.add(body);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.25,16,12),mat(0xd0a58b));
-head.position.y=1.72;
-player.add(head);
-player.position.set(-3,0,5);
-scene.add(player);
-
-const car=new THREE.Group();
-const shell=mat(0x087dce,.28,.72);
-const glass=mat(0x101a2b,.15,.65);
-const rubber=mat(0x090a0e,.95);
-const rim=mat(0x9ba4b8,.25,.85);
-
-const base=new THREE.Mesh(new THREE.BoxGeometry(2.25,.62,4.35),shell);
-base.position.y=.72;
-base.castShadow=true;
-car.add(base);
-
-const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.72,.72,2.05),glass);
-cabin.position.set(0,1.32,-.15);
-cabin.castShadow=true;
-car.add(cabin);
-
-const hood=new THREE.Mesh(new THREE.BoxGeometry(2.05,.18,1.2),shell);
-hood.position.set(0,1.02,1.35);
-car.add(hood);
-
-for(let x of [-1,1])for(let z of [-1.42,1.42]){
-let w=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.25,20),rubber);
-w.rotation.z=Math.PI/2;
-w.position.set(x*1.12,.48,z);
-car.add(w);
-let r=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.27,16),rim);
-r.rotation.z=Math.PI/2;
-r.position.copy(w.position);
-car.add(r);
-}
-
-for(let x of [-.7,.7]){
-let l=new THREE.Mesh(new THREE.BoxGeometry(.48,.15,.08),mat(0xc9f3ff,.2));
-l.position.set(x,.83,2.19);
-car.add(l);
-}
-car.position.set(3,0,0);
-car.rotation.y=Math.PI*.1;
-scene.add(car);
-
-for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){
-let x=i*34+12,z=j*34+12;
-if(Math.abs(x)<18&&Math.abs(z)<18)continue;
-slab(.35,2,.35,x,1,z,mat(0x493729));
-let crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.7,1),mat(0x24543f));
-crown.position.set(x,3,z);
-crown.castShadow=true;
-scene.add(crown);
-}
-
-let driving=false,weather='clear',clock=18.5,yaw=0,camPitch=.18,speed=0;
+let scene,camera,renderer,car,carBody;
+let running=false,loaded=false;
+let speed=0,steering=0;
 const keys={};
-let held={};
+const clock=new THREE.Clock();
+const gameScreen=document.getElementById("gameScreen");
+const canvas=document.getElementById("gameCanvas");
 
-function toast(t){
-const e=document.querySelector('#toast');
-e.textContent=t;
-e.style.display='block';
-clearTimeout(toast.t);
-toast.t=setTimeout(()=>e.style.display='none',1700);
+function mat(color,roughness=.8,metalness=0){
+ return new THREE.MeshStandardMaterial({color,roughness,metalness});
 }
 
-function setWeather(w){
-weather=w;
-if(w==='rain'){
-scene.fog=new THREE.Fog(0x303b4d,18,95);
-scene.background.set(0x303b4d);
-sun.intensity=1.1;
-toast('بدأ المطر — مؤثرات المطر قيد التطوير');
-}else if(w==='fog'){
-scene.fog=new THREE.Fog(0x9297a5,8,48);
-scene.background.set(0x9297a5);
-sun.intensity=.7;
-toast('ضباب كثيف يغطي المدينة');
-}else{
-scene.fog=new THREE.Fog(0x111326,35,145);
-scene.background.set(0x111326);
-sun.intensity=2.4;
-toast('الطقس صحو');
-}
-}
+function makeBuilding(x,z,w,h,d){
+ const colors=[0x242333,0x303044,0x20202c,0x353044];
+ const body=new THREE.Mesh(
+  new THREE.BoxGeometry(w,h,d),
+  mat(colors[Math.floor(Math.random()*colors.length)])
+ );
+ body.position.set(x,h/2,z);
+ scene.add(body);
 
-document.querySelectorAll('[data-weather]').forEach(b=>b.onclick=()=>setWeather(b.dataset.weather));
-
-function interact(){
-if(!driving&&player.position.distanceTo(car.position)<5){
-driving=true;
-player.visible=false;
-document.querySelector('#mode').textContent='قيادة';
-document.querySelector('#objective').textContent='قد السيارة في شوارع المدينة ثم اضغط دخول / خروج للترجل.';
-toast('ركبت السيارة — تحكم بالاتجاه والتسارع');
-}else if(driving){
-driving=false;
-player.visible=true;
-player.position.set(car.position.x+2,0,car.position.z);
-document.querySelector('#mode').textContent='استكشاف';
-document.querySelector('#objective').textContent='استكشف المدينة واقترب من السيارة مجدداً.';
-toast('ترجلت من السيارة');
-}else toast('اقترب أكثر من السيارة للدخول');
+ const windowMat=new THREE.MeshBasicMaterial({color:0x9a77b5});
+ const cols=Math.max(1,Math.floor(w/3));
+ const rows=Math.max(1,Math.floor(h/3));
+ for(let a=0;a<cols;a++){
+  for(let b=0;b<rows;b++){
+   if(Math.random()>.3)continue;
+   const win=new THREE.Mesh(
+    new THREE.BoxGeometry(.45,.7,.04),windowMat
+   );
+   win.position.set(
+    x-w/2+.9+a*(w-.9)/cols,
+    1.5+b*2.5,
+    z-d/2-.025
+   );
+   scene.add(win);
+  }
+ }
 }
 
-document.querySelector('#interact').onclick=interact;
-document.querySelector('#start').onclick=()=>{
-document.querySelector('#menu').style.display='none';
-toast('مرحباً بك في QX ZERO');
+function makeCar(){
+ const group=new THREE.Group();
+ const bodyMat=new THREE.MeshStandardMaterial({
+  color:0x1465ff,metalness:.75,roughness:.23
+ });
+ const body=new THREE.Mesh(
+  new THREE.BoxGeometry(2.1,.65,4.1),bodyMat
+ );
+ body.position.y=.85;
+ group.add(body);
+
+ const cabin=new THREE.Mesh(
+  new THREE.BoxGeometry(1.65,.75,1.9),
+  new THREE.MeshStandardMaterial({
+   color:0x101d32,metalness:.5,roughness:.18
+  })
+ );
+ cabin.position.set(0,1.48,-.25);
+ group.add(cabin);
+
+ const wheelMat=mat(0x09090c);
+ for(const x of [-1.08,1.08]){
+  for(const z of [-1.3,1.3]){
+   const wheel=new THREE.Mesh(
+    new THREE.CylinderGeometry(.42,.42,.28,20),
+    wheelMat
+   );
+   wheel.rotation.z=Math.PI/2;
+   wheel.position.set(x,.5,z);
+   group.add(wheel);
+  }
+ }
+ const lightMat=new THREE.MeshBasicMaterial({color:0xffffff});
+ for(const x of [-.7,.7]){
+  const light=new THREE.Mesh(
+   new THREE.BoxGeometry(.4,.17,.05),lightMat
+  );
+  light.position.set(x,.9,2.08);
+  group.add(light);
+ }
+ group.position.set(0,0,0);
+ scene.add(group);
+ return group;
+}
+
+function buildWorld(){
+ scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x888eaa);
+ scene.fog=new THREE.Fog(0x888eaa,70,260);
+
+ camera=new THREE.PerspectiveCamera(
+  65,innerWidth/innerHeight,.1,600
+ );
+ camera.position.set(0,7,-12);
+
+ renderer=new THREE.WebGLRenderer({
+  canvas,antialias:true,powerPreference:"high-performance"
+ });
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.shadowMap.enabled=true;
+ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.15;
+
+ scene.add(new THREE.HemisphereLight(0xc3d5ff,0x34303e,2));
+ const sun=new THREE.DirectionalLight(0xffe4c4,3);
+ sun.position.set(-40,70,30);
+ sun.castShadow=true;
+ sun.shadow.mapSize.set(1024,1024);
+ scene.add(sun);
+
+ const ground=new THREE.Mesh(
+  new THREE.PlaneGeometry(600,600),
+  mat(0x35363a)
+ );
+ ground.rotation.x=-Math.PI/2;
+ ground.position.y=-.08;
+ ground.receiveShadow=true;
+ scene.add(ground);
+
+ const roadMat=mat(0x18191e);
+ const lineMat=new THREE.MeshBasicMaterial({color:0xe2d8a8});
+ const road=new THREE.Mesh(
+  new THREE.PlaneGeometry(18,600),roadMat
+ );
+ road.rotation.x=-Math.PI/2;
+ road.position.y=.01;
+ scene.add(road);
+
+ for(let z=-280;z<300;z+=15){
+  const line=new THREE.Mesh(
+   new THREE.BoxGeometry(.15,.025,6),lineMat
+  );
+  line.position.set(0,.04,z);
+  scene.add(line);
+ }
+
+ const sideRoad=new THREE.Mesh(
+  new THREE.PlaneGeometry(600,18),roadMat
+ );
+ sideRoad.rotation.x=-Math.PI/2;
+ sideRoad.position.y=.015;
+ scene.add(sideRoad);
+
+ for(let x=-280;x<300;x+=15){
+  const line=new THREE.Mesh(
+   new THREE.BoxGeometry(6,.025,.15),lineMat
+  );
+  line.position.set(x,.04,0);
+  scene.add(line);
+ }
+
+ for(let x=-90;x<=90;x+=24){
+  for(let z=-100;z<=100;z+=24){
+   if(Math.abs(x)<13||Math.abs(z)<13)continue;
+   makeBuilding(
+    x+(Math.random()-.5)*5,
+    z+(Math.random()-.5)*5,
+    10+Math.random()*5,
+    8+Math.random()*36,
+    10+Math.random()*5
+   );
+  }
+ }
+
+ for(let i=0;i<35;i++){
+  const tree=new THREE.Group();
+  const trunk=new THREE.Mesh(
+   new THREE.CylinderGeometry(.2,.3,2,8),mat(0x61422c)
+  );
+  trunk.position.y=1;
+  tree.add(trunk);
+  const leaves=new THREE.Mesh(
+   new THREE.ConeGeometry(1.7,4,8),mat(0x174d35)
+  );
+  leaves.position.y=3.5;
+  tree.add(leaves);
+  tree.position.set(
+   (Math.random()-.5)*160,
+   0,
+   (Math.random()-.5)*180
+  );
+  scene.add(tree);
+ }
+
+ car=makeCar();
+ car.castShadow=true;
+
+ loaded=true;
+ document.getElementById("loading").textContent="3D WORLD READY";
+ document.getElementById("startButton").disabled=false;
+}
+
+window.openGame=function(){
+ gameScreen.classList.add("active");
+ document.getElementById("startOverlay").style.display="flex";
+ if(!loaded&&!scene){
+  try{buildWorld();animate();}
+  catch(e){
+   document.getElementById("loading").textContent=
+    "3D ENGINE ERROR: "+e.message;
+  }
+ }
 };
 
-function bindHold(id,k){
-const el=document.getElementById(id);
-el.addEventListener('pointerdown',e=>{
-e.preventDefault();
-held[k]=true;
-el.setPointerCapture(e.pointerId);
-});
-['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>held[k]=false));
-}
-bindHold('forward','forward');
-bindHold('left','left');
-bindHold('right','right');
-bindHold('run','run');
+window.startDriving=function(){
+ if(!loaded)return;
+ running=true;
+ document.getElementById("startOverlay").style.display="none";
+};
 
-addEventListener('keydown',e=>{
-keys[e.key.toLowerCase()]=true;
-if(e.key==='e'||e.key==='E')interact();
-});
-addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+window.closeGame=function(){
+ running=false;
+ gameScreen.classList.remove("active");
+};
 
-let dragging=false,lastX=0,lastY=0;
-renderer.domElement.addEventListener('pointerdown',e=>{
-dragging=true;
-lastX=e.clientX;
-lastY=e.clientY;
+window.addEventListener("keydown",e=>{
+ keys[e.key]=true;
+ if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))
+ e.preventDefault();
 });
-addEventListener('pointerup',()=>dragging=false);
-addEventListener('pointermove',e=>{
-if(!dragging)return;
-let dx=e.clientX-lastX,dy=e.clientY-lastY;
-lastX=e.clientX;
-lastY=e.clientY;
-yaw-=dx*.005;
-camPitch=Math.max(-.05,Math.min(.55,camPitch+dy*.002));
+window.addEventListener("keyup",e=>keys[e.key]=false);
+
+document.querySelectorAll(".ctrl").forEach(btn=>{
+ const key=btn.dataset.key;
+ btn.addEventListener("pointerdown",e=>{
+  e.preventDefault();
+  keys[key]=true;
+  btn.setPointerCapture(e.pointerId);
+ });
+ const release=()=>{
+  keys[key]=false;
+ };
+ btn.addEventListener("pointerup",release);
+ btn.addEventListener("pointercancel",release);
+ btn.addEventListener("lostpointercapture",release);
 });
 
-function moveFlag(k){
-return held[k]||keys[k]||keys[k==='forward'?'w':k==='left'?'a':k==='right'?'d':'shift'];
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.05);
+
+ if(running&&car){
+  const forward=keys.ArrowUp||keys.w||keys.W;
+  const backward=keys.ArrowDown||keys.s||keys.S;
+  const left=keys.ArrowLeft||keys.a||keys.A;
+  const right=keys.ArrowRight||keys.d||keys.D;
+
+  if(forward)speed=Math.min(speed+32*dt,140);
+  else if(backward)speed=Math.max(speed-48*dt,-35);
+  else speed*=Math.pow(.97,dt*60);
+
+  if(left)steering=Math.min(steering+2*dt,0.8);
+  else if(right)steering=Math.max(steering-2*dt,-0.8);
+  else steering*=Math.pow(.9,dt*60);
+
+  car.rotation.y+=steering*speed*.00065;
+  const direction=new THREE.Vector3(
+   Math.sin(car.rotation.y),0,Math.cos(car.rotation.y)
+  );
+  car.position.addScaledVector(direction,speed*dt*.035);
+
+  document.getElementById("speed").textContent=
+   Math.round(Math.abs(speed));
+
+  const target=new THREE.Vector3(
+   car.position.x-direction.x*11,
+   car.position.y+6,
+   car.position.z-direction.z*11
+  );
+  camera.position.lerp(target,1-Math.pow(.001,dt));
+  camera.lookAt(
+   car.position.x,car.position.y+1.5,car.position.z
+  );
+ }
+
+ if(renderer&&scene&&camera)renderer.render(scene,camera);
 }
 
-const clockEl=document.querySelector('#clock');
-let last=performance.now();
-
-function animate(now){
-requestAnimationFrame(animate);
-let dt=Math.min((now-last)/1000,.04);
-last=now;
-clock+=dt*.018;
-if(clock>=24)clock-=24;
-let hh=Math.floor(clock),mm=Math.floor((clock-hh)*60);
-clockEl.textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
-
-let daylight=Math.max(.22,Math.sin((clock-6)/12*Math.PI));
-sun.intensity=(weather==='clear'?(.35+daylight*2.1):weather==='rain'?1:.65);
-sun.position.set(Math.cos(clock/24*Math.PI*2)*50,20+daylight*45,Math.sin(clock/24*Math.PI*2)*40);
-
-let forward=moveFlag('forward');
-let left=moveFlag('left');
-let right=moveFlag('right');
-let run=moveFlag('run');
-
-if(driving){
-let accel=forward?1:0;
-speed+=(accel*13-(forward?0:7)*Math.sign(speed))*dt;
-speed=Math.max(-5,Math.min(23,speed));
-if(left)car.rotation.y+=dt*1.45*(.35+Math.abs(speed)/15);
-if(right)car.rotation.y-=dt*1.45*(.35+Math.abs(speed)/15);
-car.position.x+=Math.sin(car.rotation.y)*speed*dt;
-car.position.z+=Math.cos(car.rotation.y)*speed*dt;
-}else{
-let v=run?8:4.5;
-let dir=new THREE.Vector3((right?1:0)-(left?1:0),0,(forward?1:0));
-if(dir.lengthSq()>0){
-dir.normalize().applyAxisAngle(new THREE.Vector3(0,1,0),yaw);
-player.position.addScaledVector(dir,v*dt);
-player.rotation.y=Math.atan2(dir.x,dir.z);
-}
-}
-
-let target=driving?car.position:player.position;
-let dist=driving?10:7;
-let desired=new THREE.Vector3(target.x-Math.sin(yaw)*dist,target.y+3.5+camPitch*5,target.z-Math.cos(yaw)*dist);
-camera.position.lerp(desired,.12);
-camera.lookAt(target.x,target.y+1.1,target.z);
-renderer.render(scene,camera);
-}
-
-requestAnimationFrame(animate);
-
-addEventListener('resize',()=>{
-camera.aspect=innerWidth/innerHeight;
-camera.updateProjectionMatrix();
-renderer.setSize(innerWidth,innerHeight);
+window.addEventListener("resize",()=>{
+ if(!camera||!renderer)return;
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
 });
 </script>
 </body>
